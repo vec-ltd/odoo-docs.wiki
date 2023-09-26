@@ -62,3 +62,22 @@ By simply defining a few fields in the Odoo ORM, and a couple of templates to de
 Of course the drawback of this, is if you want to do anything else, you have to do a lot more work yourself, and you need a good understanding of the different Odoo APIs and how they actually work under the hood.
 
 You will find documentation on these things to be lacking in most cases, hence why this project exists in the first place.
+
+## Data Driven
+
+One of the features of the Odoo system, is that it basically eats its own dog food at every opportunity.
+
+The core implementation is quite minimal, it just provides only enough features to bootstrap the application and allow everything else to run.  So a lot of Odoo functionality is actually present in the default modules they provide.
+
+Another relevant point is that almost everything is data driven, primarily through XML templates.  So Odoo core provides the basic primitives, and from that the entire framework is built.
+
+So almost everything you'd want to do (except heavy customisation), is done through passing XML documents into the Odoo core, instead of writing tons of code.
+
+Want to create a form?  Just create an XML document to describe it.  Want the user to be able to perform an action?  Write an XML document describing the action they can take and how they take it.  etc.
+
+These XML documents get loaded into the database, but you can also edit them on the fly which has the effect of then altering the entire behaviour of the system or parts of the system.
+
+So it's a bit like meta-programming.  Odoo have almost built an XML DSL for the web framework, so you can just keep adding or editing the XML documents to achieve what you want to achieve.
+
+Another consequence of this, is you can essentially add to the Odoo core functionality (as long as you respect the internal APIs), and write JS code that hooks seamlessly into Odoo and will accept these XML documents and know what to do with them as well.
+
