@@ -102,7 +102,7 @@ So you get 3 levels of menu items.  The root, then the main ones along the top, 
 
 ### Actions
 
-This one is a bit weird.  But essentially, if you want to view any data, then the screen with which you can view the data and perform actions on it, is called an 'action'.
+This one is a bit weird.  But essentially, if you want to view any data, then the screen with which you can view the data and perform actions on it, is called a 'window action'.
 
 Again, these are defined in XML.
 
