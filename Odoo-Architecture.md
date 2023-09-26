@@ -4,7 +4,7 @@ The main thing to understand about Odoo, is this; at its core, it is basically a
 
 So when you open up Odoo, the backend is serving up an Owl SPA, which then interacts with the Python backend to perform operations, read data etc.
 
-Almost everything is configured using XML, from the backend configuration, to the frontend templates.  Whereas in ReactJS you might use JSX templates, in Odoo OWL uses XML templates.
+Almost everything is configured using XML, from the backend configuration, to the frontend templates.  Whereas in ReactJS you might use JSX templates to define a frontend component, in Odoo OWL uses XML templates to define the layout of a frontend component.
 
 The reason for this, is XML is highly extensible.  You can define an XML object in multiple places and as long as it matches on the ID, you can essentially 'patch' the same object later on.  This is a crucial aspect of how development in Odoo works.
 
@@ -24,4 +24,39 @@ Later on, in a completely different part of the project, we could define somethi
 </MyObject>
 ```
 
-And Xml has the capability to then merge these two documents, so in effect, MyObject with id 123 will actually have 2 fields.
+And Xml has the capability to then merge these two documents, so in effect, MyObject with id 123 will actually have 2 fields.  So why does this matter?
+
+## Modules
+
+Beyond the core functionality, every other feature in Odoo is implemented by a Module.
+
+A Module will define things like:
+
+* Database entities
+* Frontend components
+* XML layout templates
+* Access rules
+
+Odoo ships **a lot** of free modules that covers much basic functionality.  For example, accounting, project management, inventory etc.  If you want to extend any of these modules, add to it or even alter its functionality, the way you do it is to create a NEW module, and then hook into the existing objects from the other module.  By matching on things like the XML ID, you can add, remove or update existing configuration or functionality from other Odoo modules.
+
+You can also build entirely new standalone modules as well, and install those.  These can be totally isolated from the rest of the system, but simply leveraging the capabilities of the Odoo framework.
+
+So the benefit of using Odoo is you get a lot of functionality out of the box, which you can also customise to your own needs.
+
+## Fast Scaffolding
+
+Another benefit of Odoo, is that there are pre-defined, standard ways of solving common problems.  Like most web frameworks, they try to provide solutions to common problems so you don't have to reinvent the wheel.
+
+Odoo takes this a step further, for example handling database migrations for you, automatically exposing a REST API, and making scaffolding CRUD forms using very little code.
+
+A traditional web framework, like Vue + Laravel, you have all the tools there, but you still basically have to build all the forms, build endpoints to handle the requests, build authentication and validation etc.
+
+Odoo handles all that for you, as long as you don't stray too far from the "Odoo way" of doing things.
+
+Basically if you have Business Objects / Entities, with fields and relations, and you want simple CRUD forms for entering and viewing these entities, you can scaffold those things up extremely quickly in comparison to other Web Frameworks.
+
+By simply defining a few fields in the Odoo ORM, and a couple of templates to describe the layout, you can have all this done in a very short space of time.
+
+Of course the drawback of this, is if you want to do anything else, you have to do a lot more work yourself, and you need a good understanding of the different Odoo APIs and how they actually work under the hood.
+
+You will find documentation on these things to be lacking in most cases, hence why this project exists in the first place.
