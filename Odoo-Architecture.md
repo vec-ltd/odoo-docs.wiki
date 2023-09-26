@@ -24,7 +24,9 @@ Later on, in a completely different part of the project, we could define somethi
 </MyObject>
 ```
 
-And Xml has the capability to then merge these two documents, so in effect, MyObject with id 123 will actually have 2 fields.  So why does this matter?
+And Xml has the capability to then merge these two documents, so in effect, MyObject with id 123 will actually have 2 fields.  
+
+Ok so why does this matter?
 
 ## Modules
 
