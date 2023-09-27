@@ -81,3 +81,16 @@ So it's a bit like meta-programming.  Odoo have almost built an XML DSL for the 
 
 Another consequence of this, is you can essentially add to the Odoo core functionality (as long as you respect the internal APIs), and write JS code that hooks seamlessly into Odoo and will accept these XML documents and know what to do with them as well.
 
+## Odoo Web Client
+
+The Web Client is an SPA that is based on the Owl framework.  Owl is only responsible however for providing the primitives of Component rendering, reactivity etc.
+
+You could build any front end application in Owl if you wanted to.  So the Odoo Web Client builds on top of Owl a certain structure, and we must understand that structure in order to successfully customise Odoo.
+
+The Web Client provides a lot of additional things, like for example and ORM service that we can use to perform database operations.  It has a set layout, with menus, and the main Window Action from which you are viewing your current model (and the type of view).
+
+You can replace this Window Action with your own Client Action (the terms are a bit confusing I know), so that you can construct your own custom view.
+
+But really think of the Web Client like this: it has all the menus and existing infrastructure there, and you get to choose what 'Action' is on display at any time.
+
+So you can use all the default Action Views there are (like tree, form, kanban etc.), or you can define your own Action View (which can then be fed arbitrary model data), or you can replace the main Action View with a Client Action (i.e. a completely custom component that could be pulling in multiple records, or displaying charts, whatever you can think of).
