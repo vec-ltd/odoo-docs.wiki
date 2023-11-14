@@ -1,6 +1,6 @@
-## Patch Existing OWL Component
+# Patch Existing OWL Component
 
-#What is Patching?
+## What is Patching?
 Patching is a way to modify the behavior of an existing method without overriding it completely. In OWL, patching can be achieved using the "patch" method provided by the framework. The patch method takes three arguments:
 
 * The object or class to be patched
