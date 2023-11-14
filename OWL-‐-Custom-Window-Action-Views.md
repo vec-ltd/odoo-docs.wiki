@@ -40,6 +40,10 @@ For example the tree view will paginate the data, and also apply filters.
 
 This is another JS class that is responsible for actually rendering the template.  So the renderer has an XML template attached, that is basically the HMTL that will get rendered to the screen.  This is pretty much just an OWL component.
 
+It will however also utilise the results of the parsed arch (the arch info).  So again, for the tree view example this would probably end up being an array of fields.
+
+The renderer could then inspect those fields, make the necessary number of columns, insert the correct headings, then while it is iterating over the list, place the correct fields into the correct columns.
+
 ## Controller
 
 I'm not 100% sure what this is for.  But from looking at the source code, it seems to me that it defines how we integrate our view into the main layout of the Odoo Web Client.
