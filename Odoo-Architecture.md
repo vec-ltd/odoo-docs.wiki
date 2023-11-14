@@ -87,7 +87,7 @@ The Web Client is an SPA that is based on the Owl framework.  Owl is only respon
 
 You could build any front end application in Owl if you wanted to.  So the Odoo Web Client builds on top of Owl a certain structure, and we must understand that structure in order to successfully customise Odoo.
 
-The Web Client provides a lot of additional things, like for example and ORM service that we can use to perform database operations.  It has a set layout, with menus, and the main Window Action from which you are viewing your current model (and the type of view).
+The Web Client provides a lot of additional things, like for example an ORM service that we can use to perform database operations.  It has a set layout, with menus, and the main Window Action from which you are viewing your current model (and the type of view).
 
 You can replace this Window Action with your own Client Action (the terms are a bit confusing I know), so that you can construct your own custom view.
 
