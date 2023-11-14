@@ -62,8 +62,7 @@ Next we need to create a js file to add our OWL patching process and the custom 
 
 ![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/9e2ec15e-75a6-486e-a4b4-8dfb73546fb6)
 
-_setup is run just after the component is constructed. It is a lifecycle method, very similar to the constructor, except that it does not receive any argument. It is the proper place to call hook functions. Note that one of the main reason to have the setup hook in the component lifecycle is to make it possible to monkey patch it. It is a common need in the Odoo ecosystem._
-- OWL's documentation
+_setup is run just after the component is constructed. It is a lifecycle method, very similar to the constructor, except that it does not receive any argument. It is the proper place to call hook functions. Note that one of the main reason to have the setup hook in the component lifecycle is to make it possible to monkey patch it. It is a common need in the Odoo ecosystem._ -OWL's documentation
 
 
 
