@@ -34,6 +34,8 @@ When you write the arch parser, you have to think about what settings you will a
 
 The model is a JS class that is responsible for loading the data.  It will use any filters (called domain) to fetch the necessary data from the server and pass it into the controller.
 
+For example the tree view will paginate the data, and also apply filters.
+
 ## Renderer
 
 This is another JS class that is responsible for actually rendering the template.  So the renderer has an XML template attached, that is basically the HMTL that will get rendered to the screen.  This is pretty much just an OWL component.
