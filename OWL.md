@@ -9,9 +9,7 @@ Patching is a way to modify the behavior of an existing method without overridin
 
 * An object containing the new method or properties to be added
 
-**patch(obj, patchName, patchValue, options)**
-
-Using this method, we can modify the existing behavior of the method or add new properties to the object or class. 
+**patch(obj, patchName, patchValue, options)** Using this method, we can modify the existing behavior of the method or add new properties to the object or class. 
 
 In this document, we will try to inherit Odoo's ErrorDialog, add a custom button inside the dialog and incorporate a custom function for our custom button using OWL's patch method.
 
