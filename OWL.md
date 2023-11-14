@@ -29,6 +29,14 @@ In the xml file create a custom template and set the following:
 * Set inherit mode to extension (t-inherit-mode="extension")
 * Set owl to 1 (owl="1")
 
-Then incorporate your custom button with xpath tags, xpr="(point the desired element from the parent template)" and position="(add your desired position for your custom button)".
+Then
+
+Add your custom button inside the xpath tags xpr="//div[@role='alert']//div//button" ("Copy to clipboard" button's position in the parent template), position="after" (since we want our custom button to be placed after the "Copy to clipboard" button).
+
+Once everything is all set our xml file will look like this. **Note that we added t-on-click="onClickTicket" in our button this will be our button's custom function but more of that later.**
+
+![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/a8c0fb98-de2b-4737-9b4f-8424226072af)
+
+
 
 
