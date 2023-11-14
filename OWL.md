@@ -50,7 +50,20 @@ Try and upgrade your module and generate an error. The new ErrorDialog should lo
 
 
 ### Patching and Button Function (JS)
-Next we need to create a .js file to add our OWL patching process and custom function for our button. Create a .js file under your /custom_module/static/src/js directory. 
+Next we need to create a js file to add our OWL patching process and the custom function for our button. Create a js file under your /custom_module/static/src/js directory. 
+
+* set /** @odoo-module */ at the top of your js file so that odoo will know we will be using owl functionalities for this js file.
+* import the error_dialogs js from the web module so that we can access ErrorDialog class.
+* import the patch js from the web module so that we can access patch function.
+
+![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/88ae899e-a808-448c-ad26-64fb34d25c83)
+
+* use the OWL patch function **patch(obj, patchName, patchValue, options)**.
+
+![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/9e2ec15e-75a6-486e-a4b4-8dfb73546fb6)
+
+_setup is run just after the component is constructed. It is a lifecycle method, very similar to the constructor, except that it does not receive any argument. It is the proper place to call hook functions. Note that one of the main reason to have the setup hook in the component lifecycle is to make it possible to monkey patch it. It is a common need in the Odoo ecosystem._
+- OWL's documentation
 
 
 
