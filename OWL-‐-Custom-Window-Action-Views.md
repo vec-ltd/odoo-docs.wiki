@@ -48,7 +48,9 @@ The renderer could then inspect those fields, make the necessary number of colum
 
 I'm not 100% sure what this is for.  But from looking at the source code, it seems to me that it defines how we integrate our view into the main layout of the Odoo Web Client.
 
-So you can add buttons or other items outside the main window, and also define where the renderer will render.  I.e. where we will see the data.
+So you can add buttons or other items outside the main area that is rendered for the window action, and also define where the renderer will render.  I.e. where we will see the data.
+
+In other words, you could force your renderer to live inside the main window, or you could wrap it in some other HTML elements, or put certain components into the headers or other places inside the Web Client.
 
 ## View
 
