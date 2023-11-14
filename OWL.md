@@ -15,7 +15,7 @@ In this document, we will try to inherit Odoo's ErrorDialog, add a custom button
 
 ## Patching an ErrorDialog component
 
-In this example, we will be adding a custom button in Odoo's ErrorDialog modal specifically under "Copy the full error to clipboard" button.
+We will be adding the custom button under "Copy the full error to clipboard" button.
 ![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/b1f69f23-94b6-4745-9576-ebab2e45ae0e)
 
 
