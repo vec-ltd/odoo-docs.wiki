@@ -10,4 +10,5 @@ Patching is a way to modify the behavior of an existing method without overridin
 * An object containing the new method or properties to be added
 
 **patch(obj, patchName, patchValue, options)**
+
 Using this method, we can modify the existing behavior of the method or add new properties to the object or class.
