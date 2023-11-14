@@ -44,7 +44,7 @@ Once everything is all set our xml file will look like this.
 
 ![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/a8c0fb98-de2b-4737-9b4f-8424226072af)
 
-### manifest.py (QWEB)
+### manifest.py (assets_qweb)
 After completing your template inheritance don't forget to add your xml file in custom module's manifest file under assets web.assets_qweb.
 
 ![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/5a80a822-a400-46fe-bedf-5f03eaccce38)
@@ -72,6 +72,20 @@ _setup is run just after the component is constructed. It is a lifecycle method
 Your completed js file should look like this.
 
 ![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/56ad884e-e580-4a1b-bbc4-8e281e7d670b)
+
+### manifest.py (assets_backend)
+After completing your patching process and adding of custom function don't forget to add your js file in custom module's manifest file under assets web.assets_backend.
+
+![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/e146867a-0e16-446c-8d33-1debc792fab0)
+
+Try to upgrade your custom module and generate an error.
+
+Now we will be testing the functionality of the button, upon clicking the custom button a 'Click' message should appear in the browser's console (Check the browser's console using inspect/inspect element or press f12).
+
+It should look like this.
+
+![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/e48b3562-3fe6-43a6-ae4c-51dd2801de26)
+
 
 
 
