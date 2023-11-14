@@ -13,13 +13,15 @@ Patching is a way to modify the behavior of an existing method without overridin
 
 In this document, we will try to inherit Odoo's ErrorDialog, add a custom button inside the dialog and incorporate a custom function for our custom button using OWL's patch method.
 
+
 ## Patching an ErrorDialog component
 
 We will be adding the custom button under "Copy the full error to clipboard" button.
 
 ![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/b1f69f23-94b6-4745-9576-ebab2e45ae0e)
 
-### Template Inheritance
+
+### Template Inheritance (XML)
 First we will inherit the template of the ErrorDialog by creating an xml file under your /custom_module/static/src/xml directory. 
 
 In the xml file create a custom template and set the following:
@@ -41,6 +43,14 @@ Once everything is all set our xml file will look like this.
 **Note that we added t-on-click="onClickTicket" in our button this will be our button's custom function but more of that later.**
 
 ![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/a8c0fb98-de2b-4737-9b4f-8424226072af)
+
+Try and upgrade your module and generate an error. The new ErrorDialog should look like this.
+
+![image](https://github.com/vec-ltd/odoo-docs/assets/37857886/eaee202c-92fd-4ff2-ac10-76174d03f15c)
+
+
+### Patching and Button Function (JS)
+Next we need to create a .js file to add our OWL patching process and custom function for our button. Create a .js file under your /custom_module/static/src/js directory. 
 
 
 
