@@ -27,6 +27,6 @@ First we will inherit the template of the ErrorDialog by creating an xml file un
 * Set inherit mode to extension (t-inherit-mode="extension")
 * Set owl to 1 (owl="1")
 
-then use xpath, xpr="(point the desired element from the parent template)" and position="(add your desired position for your custom button)".
+Then incorporate your custom button with xpath tags, xpr="(point the desired element from the parent template)" and position="(add your desired position for your custom button)".
 
 
