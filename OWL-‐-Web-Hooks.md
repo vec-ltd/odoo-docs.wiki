@@ -1,4 +1,4 @@
-# Web hooks
+# Web Hooks
 
 Web hooks is a js file that contains various custom hooks that is really helpful when using owl in Odoo. 
 
