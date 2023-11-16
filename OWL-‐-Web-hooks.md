@@ -4,8 +4,7 @@ Web hooks is a js file that contains various custom hooks that is really helpful
 
 How does it work? 
 
-_Each custom hook simply hooks itself to any number of owl lifecycle hooks, you can then use them just like any owl hook in any Component._
-- Comments from Odoo hooks.js
+_Each custom hook simply hooks itself to any number of owl lifecycle hooks, you can then use them just like any owl hook in any Component._ -Comments from Odoo hooks.js
 
 This page will tackle basic usage of "action" and "orm" services available in web/core/util/hooks.
 
