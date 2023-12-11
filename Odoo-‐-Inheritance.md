@@ -24,6 +24,7 @@ You use the xpath tag to point the specific block you want to change in the Odoo
 ```
 
 **Custom module:**
+
 _Position: before_
 ```
 <record id="odoo_view_form_inherit" model="ir.ui.view">
@@ -114,6 +115,7 @@ You use the xpath tag to point the specific block you want to change in the Odoo
 ```
 
 **Custom module:**
+
 _Position: before_
 ```
 <template_id="odoo_template_id_inherit name="Odoo Template Name Inherit" inherit_id="odoo_module.odoo_template_id">
@@ -172,13 +174,22 @@ _Position: replace_
 First thing to do is locate the menu you want to edit in the Odoo addons folder. Then, you create a custom module and inherit the existing menu and do your changes. In this example we will change the menus group access from user to manager. This menu will be accessed only by managers.
 
 Evaluation for groups have numbers representation and each number represents a process.
+
 _There are actually 0-6 numbers for representing each job for a many2many/ one2many field_
+
 _(0, 0, { values }) -- link to a new record that needs to be created with the given values dictionary_
+
 _(1, ID, { values }) -- update the linked record with id = ID (write values on it)_
-_(2, ID) -- remove and delete the linked record with id = ID (calls unlink on ID, that will delete the object completely, and the link to it as well)_
+
+_(2, ID) -- remove and delete the linked record with id = ID (calls unlink on ID, that will delete the object completely, and the link to it 
+as well)_
+
 _(3, ID) -- cut the link to the linked record with id = ID (delete the relationship between the two objects but does not delete the target object itself)_
+
 _(4, ID) -- link to existing record with id = ID (adds a relationship)_
+
 _(5) -- unlink all (like using (3,ID) for all linked records)_
+
 _(6, 0, [IDs]) -- replace the list of linked IDs (like using (5) then (4,ID) for each ID in the list of IDs)_
 
 **Odoo:**
@@ -202,6 +213,7 @@ First thing to do is locate the rule you want to edit in the Odoo addons folder.
 In order to do that we will be calling the write function in the xml and update the noupdate field to False, then we do our changes and revert the noupdate field to True.
 
 **noupdate="1"**
+
 **Odoo:**
 ```
 <data noupdate="1">
@@ -244,6 +256,7 @@ In order to do that we will be calling the write function in the xml and update 
 ```
 
 **noupdate="0"/no noupdate tag**
+
 **Odoo:**
 ```
 <data noupdate="0">
