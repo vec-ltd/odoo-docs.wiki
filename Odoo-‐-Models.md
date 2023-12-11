@@ -51,7 +51,7 @@ def action_save(self):
     return {'type': 'ir.actions.act_window_close'}
 ```
 
-### Calling ir.action.window - Python
+### Calling ir.actions.act_window - Python
 So if you want to trigger or open your popup window/wizard form you just return this json/object. Usually this is done in your button function. 
 
 **name (optional)**: The name of the window
@@ -79,7 +79,7 @@ return {
             }
 ```
 
-### Calling ir.action.window - JS
+### Calling ir.actions.act_window - JS
 You can also trigger or open your popup window/wizard using OWL. So in order to do that you need the useService("action") from the /web/core/utils/hooks. Usually this also is done in your button function. 
 
 ```
