@@ -212,6 +212,8 @@ First thing to do is locate the rule you want to edit in the Odoo addons folder.
 
 In order to do that we will be calling the write function in the xml and update the noupdate field to False, then we do our changes and revert the noupdate field to True.
 
+In this example we will be changing the domain_force field of the rule so that the users can only see their own records only. domain_force is usually used to set what records are only allowed to a specific user/group, you treat domain_force as some sort of a condition/filter you make to set your desired records in a specific model. 
+
 **noupdate="1"**
 
 **Odoo:**
@@ -242,7 +244,7 @@ In order to do that we will be calling the write function in the xml and update 
 
 <!-- Updating the rule's domain_force -->
 <record id="odoo_module_name.odoo_user_rule" model="ir.rule">
-    <field name="domain_force">[('message_partner_ids', 'in', [user.partner_id.id])]</field>
+    <field name="domain_force">[('create_uid', '=', user.id)]</field>
 </record>
 
 <!-- Function to set the noupdate field to True again -->
@@ -276,6 +278,6 @@ In order to do that we will be calling the write function in the xml and update 
 ```
 <!-- Updating the rule's domain_force -->
 <record id="odoo_module_name.odoo_user_rule" model="ir.rule">
-    <field name="domain_force">[('message_partner_ids', 'in', [user.partner_id.id])]</field>
+    <field name="domain_force">[('create_uid', '=', user.id)]</field>
 </record>
 ```
