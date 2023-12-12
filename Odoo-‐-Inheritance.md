@@ -295,3 +295,62 @@ In this example we will be changing the domain_force field of the rule so that t
     <field name="domain_force">[('create_uid', '=', user.id)]</field>
 </record>
 ```
+
+# Useful Tips
+Here are some useful tips you can use when dealing with inheritance. If you encounter some useful process that links to Odoo's inheritance topic please do add it here.
+
+## Settings
+res.config.settings is a TransientModel and is connected to ir.config_parameter in order for your settings to be saved. So if you're planning to add a setting to Odoo's existing settings please do follow these steps.
+
+### Inherit
+First we will inherit the res.config.settings model and add our desired settings fields.
+
+```
+class ResConfigSettingsInherit(models.TransientModel):
+    _inherit = 'res.config.settings'
+
+    addtl_field_setting = fields.Char(string='Additional field setting')
+```
+
+### Helper functions
+So in order to save the values in your settings you need to use helper functions and the ir._config_parameter model. These helper functions are called set_values and get_values.
+
+```
+def set_values(self):
+    res = super(ResConfigSettingsInherit, self).set_values()
+    self.env['ir.config_parameter'].sudo().set_param('custom_module_name.addtl_field_setting', self.addtl_field_setting)
+    return res
+```
+
+```
+@api.model
+def get_values(self):
+    res = super(ResConfigSettingsInherit, self).get_values()
+    ICPSudo = self.env['ir.config_parameter'].sudo()
+    res.update(
+        addtl_field_setting=ICPSudo.get_param('custom_module_name.addtl_field_setting')
+    )
+    return res
+```
+
+### View
+To display your added fields in the settings page, you need to inherit the res_config_settings_view_form and add your fields in it.
+
+```
+<record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='performance']" position="after">
+                    <h2 groups="base.group_no_one">Additional Field</h2>
+                        <div class="row mt16 o_settings_container" name="addtl_field">
+                            <div class="col-12 col-lg-6 o_setting_box" id="addtl_field">
+                                <label for="addtl_field_setting"/>
+                                <field name="addtl_field_setting"/>
+                            </div>
+                        </div>
+                </xpath>
+            </field>
+        </record>
+```
