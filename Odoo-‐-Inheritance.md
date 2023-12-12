@@ -1,6 +1,20 @@
 # Inheritance
 If changes are needed in an existing module in Odoo we use the inheritance process. Odoo modules should not be updated directly from their files instead we create a custom module and inherit a specific record (views, templates, rules, etc.).
 
+## Model inheritance
+To inherit a model, first you need to create a class and then inherit the model inside that class. After you inherit the model you can just add some fields and create functions in that class and it will just point to the inherited model.
+
+```
+class OdooClassNameInherit(models.Model):
+    _inherit = 'odoo.model.name'
+
+    custom_field = field.Char(string='Some Added field to the odoo.model.name')
+
+    def someFunction(self):
+       # Put codes here
+       return True
+```
+
 ## View inheritance
 First thing to do is locate the view you want to edit in the Odoo addons folder. Then, you create a custom module and inherit the existing view and do your changes. 
 
