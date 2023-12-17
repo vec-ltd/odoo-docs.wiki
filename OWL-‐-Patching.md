@@ -1,7 +1,12 @@
 # Patch Existing OWL Component
 
 ## What is Patching?
-Patching is a way to modify the behavior of an existing method without overriding it completely. In OWL, patching can be achieved using the "patch" method provided by the framework. The patch method takes three arguments:
+
+Patching is a way to modify the behavior of an existing method without overriding it completely. 
+
+### In OWL / Odoo Web Client
+
+Patching can be achieved using the "patch" method provided by the framework. The patch method takes three arguments:
 
 * The object or class to be patched
 
@@ -10,6 +15,40 @@ Patching is a way to modify the behavior of an existing method without overridin
 * An object containing the new method or properties to be added
 
 **patch(obj, patchName, patchValue, options)** Using this method, we can modify the existing behavior of the method or add new properties to the object or class. 
+
+### XML Templates
+
+We can also override, update or extend existing XML templates.  You just have to create your own template, with a unique ID, then use the inherit_id property to match on the template you want to update, then you can supply an xpath expression to match the part of the template you want to alter.
+
+Your options for position are then:
+
+* inside 
+* after 
+* before 
+* replace 
+* attributes
+
+For example, to add something to a list, do this:
+
+```xml
+<template id="my_id" inherit_id="module.template_id">
+  <xpath expr="//div[hasclass('class_name')]" position="after">
+    <li> Something </li>
+  </xpath>
+</template>
+```
+
+But to completely replace the list with something else, you'd do this:
+
+```xml
+<template id="my_id" inherit_id="module.template_id">
+  <xpath expr="//div[hasclass('class_name')]" position="replace">
+    <ol>
+      <li> Something </li>
+    </ol>
+  </xpath>
+</template>
+```
 
 In this document, we will try to inherit Odoo's ErrorDialog, add a custom button inside the dialog and incorporate a custom function for our custom button using OWL's patch method.
 
