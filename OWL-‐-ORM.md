@@ -91,3 +91,13 @@ It exposes the following methods:
         return this.call(model, "write", [ids, data], kwargs);
     }
 ```
+
+## Update
+
+Update uses the write method.
+
+Example:
+
+```javascript
+this.orm.write(`module.model`, [31], { field: 'New Value' })
+```
