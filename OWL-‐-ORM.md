@@ -1,6 +1,10 @@
 # The JS ORM
 
-The ORM is a service you can use in Owl components.
+The ORM is a service you can use in Owl components.  
+
+```
+src/odoo/addons/web/static/src/core/orm_service.js
+```
 
 It is essentially just a wrapper around the RPC (Remote Procedure Call) service.
 
