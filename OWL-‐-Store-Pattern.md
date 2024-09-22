@@ -33,6 +33,7 @@ class ComponentA {
 class ComponentB {
   
   store = useState(store)
+
   static template = xml`
     <div t-esc="store.sharedState"/>
   `
