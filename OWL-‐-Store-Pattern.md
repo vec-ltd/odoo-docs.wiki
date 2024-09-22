@@ -10,7 +10,7 @@ const { reactive } = owl;
 ```js
 
 class Store {
-
+  sharedState = "blah"
 }
 
 export const store = reactive(new Store());
@@ -21,11 +21,24 @@ Then in your components:
 ```js
 import { store } from '../store.js'
 
-class Component {
+class ComponentA {
 
   store = useState(store)
 
+  onButtonClick() {
+    this.store.sharedState = "newValue"
+  }
+}
+
+class ComponentB {
+  
+  store = useState(store)
+  static template = xml`
+    <div t-esc="store.sharedState"/>
+  `
 }
 ```
 
 You must use the useState helper so that the store becomes reactive.
+
+So if the event is fired on ComponentA and it updates the value, then ComponentB would reflect that change.
