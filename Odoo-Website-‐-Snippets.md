@@ -27,5 +27,38 @@ Odoo has a template with ID website.snippets.  By default, this contains all the
 
 By extending this template, it is possible to add links to snippets, such that when you drag and drop them, your snippet template is rendered onto the screen.  This is how these new snippets could be added to this menu item as shown in the orange rectangle.
 
+You do this like extending any Odoo template:
 
+```xml
+<template id="gumbo_location" inherit_id="website.snippets" priority="8">
+    <xpath expr="//div[@id='snippet_effect']//t[@t-snippet][last()]"  position="after">
+        <t 
+            t-snippet="my_module.gumbo_template_id" 
+            t-thumbnail="/my_module/static/img/gumbo.png"
+        />
+    </xpath>
+</template>
+```
+
+You can use the special t-snippet call to pass in your snippet template ID, and Odoo takes care of the rest.  There are other options you can pass in such as a thumbnail image (can be png, svg etc).
+
+## Snippet Options
+
+Once this snippet is dragged onto the page, an options menu will appear if you click the snippet on the page.  Each snippet comes with some default options, which you can also extend.
+
+The way Odoo chooses which snippet option components to render for your snippet, is based on a CSS selector.  Note how my snippet had the class "gumbo_selector".  I can force Odoo to render additional snippet options by tagging them with that CSS selector.  Odoo will parse the currently selected snippet, then look for snippet options that match on the CSS selector pattern you provide.
+
+Example:
+
+```xml
+<template id="gumbo_options_id" inherit_id="website.snippet_options">
+    <xpath expr="." position="inside">
+        <div data-selector=".gumbo_selector" string="Options Title">
+            <we-row string="Form Label">
+                <we-button >Button Label</we-button>
+            </we-row>
+        </div
+    </xpath>
+</template>
+```
 
