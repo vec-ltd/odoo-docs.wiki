@@ -73,7 +73,7 @@ web_editor/static/src/xml/snippets.xml
 But the point is, if I defined another template like this:
 
 ```xml
-<template id="gumbo_options_id" inherit_id="website.snippet_options">
+<template id="gumbo_options_id_2" inherit_id="website.snippet_options">
     <xpath expr="." position="inside">
         <div data-selector=".gumbo_selector" string="Options Title">
             <we-row string="Another Label">
