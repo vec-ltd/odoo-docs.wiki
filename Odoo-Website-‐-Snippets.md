@@ -18,3 +18,14 @@ The basic building block of a snippet is the template.  It typically looks somet
     </section>
 </template>
 ```
+
+## Odoo Snippets Menu
+
+Odoo has a template with ID website.snippets.  By default, this contains all the existing Odoo Snippets that come OOTB.  It appears on the right hand side when you click "Edit" on the web page you are building:
+
+<img width="288" alt="image" src="https://github.com/user-attachments/assets/f8bea9e1-e426-437e-b538-80d39b33b566" />
+
+By extending this template, it is possible to add links to snippets, such that when you drag and drop them, your snippet template is rendered onto the screen.  This is how these new snippets could be added to this menu item as shown in the orange rectangle.
+
+
+
