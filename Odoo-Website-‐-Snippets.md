@@ -62,3 +62,28 @@ Example:
 </template>
 ```
 
+For a deeper understanding of how these templates are laid out, check out this file from Odoo core:
+
+```
+web_editor/static/src/xml/snippets.xml
+```
+
+But the point is, if I defined another template like this:
+
+```xml
+<template id="gumbo_options_id" inherit_id="website.snippet_options">
+    <xpath expr="." position="inside">
+        <div data-selector=".gumbo_selector" string="Options Title">
+            <we-row string="Another Label">
+                <we-button >Another Button</we-button>
+            </we-row>
+        </div
+    </xpath>
+</template>
+```
+
+Then basically when I use the Gumbo snippet, Odoo will merge these two buttons into the snippet options, because both will match on the "gumber_selector" css class.  In other words, EVERY single matching snippet option is loaded, if the snippet template matches on the css selector.
+
+This way you can force your own options to appear for specific OOTB snippets, or even by matching more generic css selectors, you could potentially have it appear in ALL of them.
+
+## 
