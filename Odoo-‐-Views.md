@@ -8,7 +8,22 @@ This article demonstrates how to create a custom menu in Odoo 16 that links to a
 ...
 
 #### Header Button
-...
+
+I call this header button not really sure if that is the proper term but this is the buttons that are inside the header element usually these buttons can be seen on top of the form and most of the time it is being used to trigger some flags, state, status.
+
+Things to note:
+
+- class: You can use bootstrap classes for this. Common usage is ```btn-primary``` this makes the button green.
+- string: Label of your button
+- attrs: Attributes that are attached to your button. Common usage is ```invisible```, this hides the button if the the condition inside is True
+
+Sample:
+
+```
+<header>
+    <button class="btn-primary" name="set_approved" type="object" string="Approve" attrs="{'invisible': [('field_name', '=', True)]}"/>
+</header>
+```
 
 #### Stat Button
 ...
