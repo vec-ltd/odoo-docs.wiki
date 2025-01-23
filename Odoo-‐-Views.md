@@ -12,6 +12,7 @@ This article demonstrates how to create a custom menu in Odoo 16 that links to a
 
 #### Stat Button
 ...
+https://fontawesome.com/v4/icons/
 
 #### Web Ribbon
 ...
