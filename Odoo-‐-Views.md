@@ -1,10 +1,5 @@
 # Views
-
-This article demonstrates how to create a custom menu in Odoo 16 that links to a custom tree view, which includes a search view and a 
-
-customized form view. We'll share techniques we've learned from working on Odoo projects, along with common components we frequently use when 
-
-building these views.
+This article demonstrates how to create a custom menu in Odoo 16 that links to a custom tree view, which includes a search view and a customized form view. We'll share techniques we've learned from working on Odoo projects, along with common components we frequently use when building these views.
 
 ## ir.ui.view
 ...
