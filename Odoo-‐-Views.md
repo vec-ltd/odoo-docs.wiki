@@ -13,6 +13,9 @@ This article demonstrates how to create a custom menu in Odoo 16 that links to a
 #### Stat Button
 ...
 
+#### Web Ribbon
+...
+
 #### Group
 ...
 
