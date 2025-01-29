@@ -1,4 +1,4 @@
-So for each <we-button> or <we-checkbox>, is actually an instance of UserValueWidget.
+So for each ```<we-button>``` or ```<we-checkbox>```, is actually an instance of UserValueWidget.
 
 The registry is defined in 
 
@@ -27,4 +27,20 @@ const userValueWidgetsRegistry = {
     'we-many2one': Many2oneUserValueWidget,
     'we-many2many': Many2manyUserValueWidget,
 };
+```
+
+This html tag actually gets looked at by this code
+
+we-customizeblock-option
+
+```bash
+web_editor/static/src/js/editor/snippets.options.js:3054
+```
+
+<img width="641" alt="image" src="https://github.com/user-attachments/assets/c1f28e78-ad98-4cf2-b639-384b6f4947ce" />
+
+
+```js
+
+
 ```
