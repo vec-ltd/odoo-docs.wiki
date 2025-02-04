@@ -136,5 +136,12 @@ And when you select each option, it will update the class of the target snippet.
 Or you can do this:
 
 ```xml
-
+<div data-selector=".amv_company_selection_snippet_selector" data-js="CompanySelectionOptions">
+  <we-select string="ViewType" data-attribute-name="displayMode">
+    <we-button data-select-data-attribute="dropdown">Drop Down</we-button>
+    <we-button data-select-data-attribute="tiles">Image Tiles</we-button>
+  </we-select>
+</div>
 ```
+
+This will set the "displayMode" data attribute on the target, to either "dropdown" or "tiles".
