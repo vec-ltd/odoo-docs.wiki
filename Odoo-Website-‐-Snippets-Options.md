@@ -1,4 +1,4 @@
-## Snippet Options
+## Overview
 
 Once this snippet is dragged onto the page, an options menu will appear if you click the snippet on the page.  Each snippet comes with some default options, which you can also extend.
 
@@ -44,7 +44,7 @@ Then basically when I use the Gumbo snippet, Odoo will merge these two buttons i
 
 This way you can force your own options to appear for specific OOTB snippets, or even by matching more generic css selectors, you could potentially have it appear in ALL of them.
 
-### Snippet Options Title
+## Snippet Options Title
 
 The options available can depend on which items you click.  There will always be a "Block" section (see screenshot).  The template that renders this is:
 
@@ -101,3 +101,40 @@ Which uses the getName() method defined like so:
 ```
 
 So it defaults to "Block", but you can also pass in a name argument (as in my example) and it will override that.  Then for specific types of HTML elements it will render either "Image" or "Icon" as the sub heading for that section.
+
+## Option Types
+
+There are numerous types of options.  They are all defined as "UserValueWidgets".
+
+They emit user_value_changed events when you click on or select them.
+
+The names are all pre-fixed with "we", presumably for "web editor".
+
+### we-select
+
+This is a select option.
+
+The options you have nested are <we-button> types.
+
+You must include a valid data-select tag otherwise this will not work.
+
+For example, you can do this:
+
+```xml
+<div data-selector=".amv_company_selection_snippet_selector">
+  <we-select string="Alignment">
+    <we-button data-select-class="text-start s_website_form_no_submit_label">Left</we-button>
+    <we-button data-select-class="text-center s_website_form_no_submit_label">Center</we-button>
+    <we-button data-select-class="text-end s_website_form_no_submit_label">Right</we-button>
+    <we-button data-select-class="">Inherit</we-button>
+  </we-select>
+</div>
+```
+
+And when you select each option, it will update the class of the target snippet.
+
+Or you can do this:
+
+```xml
+
+```
